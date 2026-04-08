@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import Layout from "@/components/Layout";
 import PageHero from "@/components/PageHero";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 const contactInfo = [
   { icon: Phone, label: "Phone", value: "1300 000 000", href: "tel:1300000000" },
@@ -24,8 +25,19 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
 
-    // Simulate submission for now — will connect to Lovable Cloud
-    await new Promise((r) => setTimeout(r, 1000));
+    const { error } = await supabase.from("contact_submissions").insert({
+      name: form.name,
+      email: form.email,
+      phone: form.phone || null,
+      service: form.service || null,
+      message: form.message,
+    });
+
+    if (error) {
+      toast({ title: "Error", description: "Something went wrong. Please try again.", variant: "destructive" });
+      setLoading(false);
+      return;
+    }
 
     toast({
       title: "Message Sent!",
