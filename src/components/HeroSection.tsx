@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ArrowRight, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/hero-care.jpg";
@@ -46,15 +47,19 @@ const HeroSection = () => (
         </p>
 
         <div className="flex flex-wrap gap-4">
-          <Button className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 font-body font-semibold px-8 py-6 text-base">
-            Get Started <ArrowRight size={18} className="ml-2" />
-          </Button>
-          <Button
-            variant="outline"
-            className="rounded-full border-card/30 text-card hover:bg-card/10 font-body font-semibold px-8 py-6 text-base"
-          >
-            Our Services
-          </Button>
+          <Link to="/contact">
+            <Button className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 font-body font-semibold px-8 py-6 text-base">
+              Get Started <ArrowRight size={18} className="ml-2" />
+            </Button>
+          </Link>
+          <Link to="/services">
+            <Button
+              variant="outline"
+              className="rounded-full border-card/30 text-card hover:bg-card/10 font-body font-semibold px-8 py-6 text-base"
+            >
+              Our Services
+            </Button>
+          </Link>
         </div>
       </motion.div>
     </div>
